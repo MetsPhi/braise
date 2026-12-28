@@ -1,0 +1,15 @@
+{
+  "name": "Braise",
+  "short_name": "Braise",
+  "description": "Vocabulaire par répétition espacée, avec une flamme par section.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E6EAEE",
+  "theme_color": "#E6EAEE",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

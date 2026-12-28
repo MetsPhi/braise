@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Braise</title>
+<meta name="description" content="Vocabulaire par répétition espacée, avec une flamme par section.">
+<meta name="theme-color" content="#E6EAEE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Braise">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root {
+  --ash: #E6EAEE;
+  --paper: #FAFBFC;
+  --coal: #1D2228;
+  --smoke: #5F6973;
+  --line: #D2D8DE;
+  --cold: #C3CAD1;
+  --cold-in: #E1E5E9;
+  --ember: #FF5A1F;
+  --gold: #FFC02E;
+  --glow: #FFE7D3;
+  --blue: #2C5A85;
+  --ui: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --num: "Avenir Next Condensed", "Avenir Next", "Arial Narrow", system-ui, sans-serif;
+  --word: "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ash); color: var(--coal);
+  font: 17px/1.45 var(--ui);
+  min-height: 100vh; min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+#app {
+  max-width: 34rem; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 20px)
+           calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 20px);
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.85rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+.muted { color: var(--smoke); }
+.small { font-size: .88rem; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 50px; padding: 0 1.1em; border-radius: 12px;
+  border: 1.5px solid var(--coal); background: transparent; font-weight: 600;
+}
+.btn.fill { background: var(--coal); color: var(--paper); }
+.btn.quiet { border-color: var(--line); background: var(--paper); font-weight: 500; }
+.btn.danger { border-color: #A3261B; color: #A3261B; }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.link { background: none; border: 0; padding: 8px 0; color: var(--blue); font-weight: 600; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent;
+  display: grid; place-items: center; margin: -8px;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type=text], input[type=number], select, textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--paper); font-size: 17px;
+}
+textarea { min-height: 7.5em; resize: vertical; line-height: 1.4; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--coal); }
+.field { margin-bottom: 16px; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 500; margin: 0 0 10px; min-height: 36px; }
+.check input { width: 22px; height: 22px; accent-color: var(--coal); }
+.err { color: #A3261B; font-weight: 600; margin: 0 0 14px; }
+
+.flame .fo { fill: var(--cold); }
+.flame .fi { fill: var(--cold-in); }
+.flame.lit .fo { fill: var(--ember); }
+.flame.lit .fi { fill: var(--gold); }
+
+/* ---- connexion ---- */
+.login { margin: auto 0; padding: 24px 0 48px; }
+.login .mark { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 28px; }
+.login .mark span { font-size: 2.6rem; font-weight: 600; line-height: .9; letter-spacing: -0.02em; }
+.login h1 { margin-bottom: 28px; }
+.login .btn + .btn { margin-top: 10px; }
+.login .warn { margin-top: 22px; }
+
+/* ---- accueil ---- */
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.who { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 14px; font-weight: 600; min-height: 40px; }
+.hero { margin-bottom: 22px; }
+.hero p { margin-top: 8px; }
+
+.decks { background: var(--paper); border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+.deck {
+  display: grid; grid-template-columns: 62px 1fr 20px; align-items: center; gap: 12px;
+  width: 100%; text-align: left; border: 0; background: var(--paper);
+  padding: 16px 16px 16px 14px; border-top: 1px solid var(--line);
+}
+.deck:first-child { border-top: 0; }
+.deck.lit { background: linear-gradient(90deg, var(--glow) 0, var(--paper) 62%); }
+.streak { display: flex; align-items: center; gap: 4px; }
+.streak b { font: 700 1.7rem/1 var(--num); font-variant-numeric: tabular-nums; color: var(--smoke); }
+.lit .streak b, .streak.lit b { color: var(--coal); }
+.deck .name { font-weight: 600; font-size: 1.08rem; overflow-wrap: anywhere; }
+.deck .chev { color: var(--cold); }
+.home-actions { display: flex; gap: 10px; margin-top: 16px; }
+.home-actions .btn { flex: 1; padding: 0 .4em; font-size: .97rem; white-space: nowrap; }
+.empty { background: var(--paper); border: 1px dashed var(--cold); border-radius: 18px; padding: 26px 22px; }
+.empty p { margin-top: 8px; }
+.foot { margin-top: auto; padding-top: 28px; }
+
+/* ---- section ---- */
+.back { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 8px 0; margin: -8px 0 14px; font-weight: 600; color: var(--smoke); }
+.deck-head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.deck-head .big { display: flex; align-items: center; gap: 6px; }
+.deck-head .big b { font: 700 3.4rem/1 var(--num); font-variant-numeric: tabular-nums; color: var(--smoke); }
+.deck-head .big.lit b { color: var(--coal); }
+.deck-head h1 { font-size: 1.5rem; overflow-wrap: anywhere; }
+.today { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 22px; }
+.today.lit { background: linear-gradient(120deg, var(--glow) 0, var(--paper) 70%); }
+.today p { margin-bottom: 14px; }
+.today .btn + .btn { margin-top: 10px; }
+.tools { display: flex; gap: 10px; margin-bottom: 22px; }
+.tools .btn { flex: 1; padding: 0 .5em; font-size: .95rem; }
+.list-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.cards { list-style: none; margin: 12px 0 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.cards li + li { border-top: 1px solid var(--line); }
+.card-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; text-align: left; border: 0; background: none; padding: 12px 16px; }
+.card-row .f { font-family: var(--word); font-size: 1.08rem; overflow-wrap: anywhere; }
+.card-row .b { grid-column: 1; color: var(--smoke); font-size: .95rem; overflow-wrap: anywhere; }
+.card-row .s { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--smoke); font-size: .85rem; white-space: nowrap; }
+
+/* ---- session ---- */
+body[data-view=study] #app, body[data-view=done] #app { padding-bottom: calc(env(safe-area-inset-bottom) + 18px); }
+.study-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.wick { flex: 1; height: 6px; border-radius: 3px; background: var(--cold); position: relative; }
+.wick i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, var(--coal), var(--ember)); transition: width .3s ease; min-width: 6px; }
+.wick .tip { position: absolute; top: -17px; transform: translateX(-50%); line-height: 0; }
+.count { font: 600 .95rem var(--num); color: var(--smoke); font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: right; }
+.face {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
+  padding: 28px 24px; text-align: center; width: 100%; min-height: 16rem;
+}
+button.face { cursor: pointer; }
+.face .tag { color: var(--smoke); font-size: .88rem; margin-bottom: 14px; }
+.face .w { font-family: var(--word); font-size: clamp(1.7rem, 8vw, 2.5rem); line-height: 1.2; overflow-wrap: anywhere; }
+.face hr { width: 56px; border: 0; border-top: 2px solid var(--line); margin: 22px auto; }
+.face .a { font-family: var(--word); font-size: clamp(1.35rem, 6vw, 1.9rem); line-height: 1.25; overflow-wrap: anywhere; }
+.face .hint { color: var(--smoke); margin-top: 26px; font-size: .95rem; }
+.rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.rate .btn { flex-direction: column; gap: 0; min-height: 64px; padding: 6px 4px; line-height: 1.2; }
+.rate .btn small { font-weight: 500; font-size: .8rem; opacity: .75; }
+.rate .easy { border-color: var(--blue); color: var(--blue); }
+.reveal { margin-top: 16px; min-height: 64px; }
+
+/* ---- fin de session ---- */
+.done { margin: auto 0; text-align: center; padding: 20px 0 30px; }
+.done .flame { display: block; margin: 0 auto 6px; transform-origin: 50% 90%; animation: ignite .7s cubic-bezier(.2, .9, .3, 1.3) both; }
+.done .n { font: 700 5.5rem/1 var(--num); font-variant-numeric: tabular-nums; }
+.done h1 { margin: 6px 0 10px; }
+.done .btn { margin-top: 12px; }
+.done .acts { margin-top: 30px; }
+@keyframes ignite { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---- import ---- */
+.preview { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 14px 0 18px; table-layout: fixed; }
+.preview th { text-align: left; font-size: .85rem; color: var(--smoke); font-weight: 600; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.preview td { padding: 9px 12px; border-top: 1px solid var(--line); font-family: var(--word); overflow-wrap: anywhere; vertical-align: top; }
+.preview tr:first-child td { border-top: 0; }
+
+/* ---- feuilles ---- */
+.veil { position: fixed; inset: 0; background: rgba(29, 34, 40, .45); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet {
+  background: var(--ash); width: 100%; max-width: 34rem; max-height: 92dvh; overflow: auto;
+  border-radius: 22px 22px 0 0; padding: 22px 20px calc(env(safe-area-inset-bottom) + 22px);
+  animation: up .22s ease both;
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.sheet .btn + .btn { margin-top: 10px; }
+.sheet .sep { height: 1px; background: var(--line); margin: 20px 0; }
+@keyframes up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 22px); transform: translateX(-50%);
+  background: var(--coal); color: var(--paper); padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+  z-index: 20; max-width: calc(100vw - 40px); text-align: center;
+}
+[hidden] { display: none !important; }
+
+@media (min-width: 40rem) {
+  .veil { align-items: center; }
+  .sheet { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden>
+<script src="config.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ================= Réglages ================= */
+const CFG = window.BRAISE_CONFIG || {};
+const SB_URL = String(CFG.supabaseUrl || '').trim().replace(/\/+$/, '');
+const SB_KEY = String(CFG.supabaseKey || '').trim();
+const CLOUD = !!(SB_URL && SB_KEY);
+const PSEUDO_RE = /^[a-z0-9_.-]{3,24}$/;
+const MAX_IVL = 3650;
+
+const $app = document.getElementById('app');
+const $file = document.getElementById('file');
+
+/* ================= Outils ================= */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
+const dayOf = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) / 86400000);
+const today = () => dayOf(Date.now());
+const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtIvl = n => n < 30 ? `${n} j` : n < 365 ? `${Math.round(n / 30)} mois` : `${(n / 365).toFixed(1).replace('.0', '').replace('.', ',')} an${n >= 730 ? 's' : ''}`;
+
+function flame(lit, size = 26) {
+  return `<svg class="flame${lit ? ' lit' : ''}" width="${size}" height="${Math.round(size * 1.25)}" viewBox="0 0 24 30" aria-hidden="true">` +
+    `<path class="fo" d="M12.4 1.2c.6 5.2 7.6 8.6 7.6 16.6a8 8 0 0 1-16 0c0-4 2-6.3 3.600-9.100.5 1.700 1.300 2.900 2.500 3.800C10.300 8.300 10.700 4.600 12.400 1.200z"/>` +
+    `<path class="fi" d="M12.1 14.6c.9 2.6 3.300 3.900 3.300 7a3.400 3.400 0 0 1-6.800 0c0-2.700 2.300-4.100 3.500-7z"/></svg>`;
+}
+const ICON = {
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  chev: '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+
+/* ================= Stockage sur l'appareil ================= */
+const store = {
+  _db: null, _mem: {},
+  open() {
+    if (!this._db) this._db = new Promise((res, rej) => {
+      const r = indexedDB.open('braise', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    return this._db;
+  },
+  async get(k) {
+    try {
+      const db = await this.open();
+      return await new Promise((res, rej) => {
+        const r = db.transaction('kv').objectStore('kv').get(k);
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+    } catch (e) { return this._mem[k]; }
+  },
+  async set(k, v) {
+    this._mem[k] = v;
+    try {
+      const db = await this.open();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(v, k);
+        tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+      });
+    } catch (e) { /* mémoire seulement */ }
+  }
+};
+const session = {
+  get() { try { return localStorage.getItem('braise.pseudo'); } catch (e) { return null; } },
+  set(p) { try { p ? localStorage.setItem('braise.pseudo', p) : localStorage.removeItem('braise.pseudo'); } catch (e) {} }
+};
+
+/* ================= État ================= */
+let S = null;                    // données du compte ouvert
+let V = { name: 'login' };       // écran affiché
+let sheet = null;                // feuille ouverte par-dessus
+let sess = null;                 // session de révision en cours
+let syncState = CLOUD ? 'idle' : 'local';
+let toastTimer = 0, saveTimer = 0, syncTimer = 0;
+
+const blank = pseudo => ({ v: 1, pseudo, decks: {}, cards: {}, dirtyD: {}, dirtyC: {}, since: null, registered: false });
+
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { if (S) store.set('u:' + S.pseudo, S); }, 120);
+}
+function saveNow() { clearTimeout(saveTimer); return S ? store.set('u:' + S.pseudo, S) : Promise.resolve(); }
+function changed() { save(); scheduleSync(2500); }
+function touchDeck(d) { d.mtime = Math.max(Date.now(), (d.mtime || 0) + 1); S.dirtyD[d.id] = 1; changed(); }
+function touchCard(c) { c.mtime = Math.max(Date.now(), (c.mtime || 0) + 1); S.dirtyC[c.id] = 1; changed(); }
+
+const liveDecks = () => Object.values(S.decks).filter(d => !d.deleted).sort((a, b) => (a.data.cr - b.data.cr) || (a.id < b.id ? -1 : 1));
+function cardsOf(deckId) {
+  const out = [];
+  for (const k in S.cards) { const c = S.cards[k]; if (c.deck_id === deckId && !c.deleted) out.push(c); }
+  return out;
+}
+function groupCards() {
+  const g = {};
+  for (const k in S.cards) { const c = S.cards[k]; if (!c.deleted) (g[c.deck_id] || (g[c.deck_id] = [])).push(c); }
+  return g;
+}
+function purgeCards(deckId) {
+  for (const k in S.cards) if (S.cards[k].deck_id === deckId) { delete S.cards[k]; delete S.dirtyC[k]; }
+}
+
+/* ================= Révision espacée ================= */
+// Carte : st 0 = nouveau, 1 = déjà vu. ivl = écart en jours (0 = à revoir dans la session). due = jour de la prochaine révision.
+function nextIvl(x, rating, D) {
+  const ease = x.ease || 2.5;
+  if (x.st === 0 || !x.ivl) return rating === 2 ? 4 : 1;
+  const late = Math.max(0, D - x.due);
+  const good = Math.max(x.ivl + 1, Math.round((x.ivl + late / 2) * ease));
+  if (rating === 1) return Math.min(good, MAX_IVL);
+  return Math.min(Math.max(good + 1, Math.round((x.ivl + late) * ease * 1.3)), MAX_IVL);
+}
+function schedule(x, rating, D) {
+  const ease = x.ease || 2.5;
+  const out = { st: 1, reps: (x.reps || 0) + 1 };
+  if (rating === 0) {
+    if (x.st === 1 && x.ivl > 0) { out.lapses = (x.lapses || 0) + 1; out.ease = Math.max(1.3, ease - 0.2); }
+    out.ivl = 0; out.due = D;
+    return out;
+  }
+  out.ivl = nextIvl(x, rating, D);
+  out.due = D + out.ivl;
+  if (rating === 2 && x.st === 1 && x.ivl > 0) out.ease = ease + 0.15;
+  return out;
+}
+
+// Ce qu'il y a à faire aujourd'hui dans une section, et l'état de sa flamme.
+function info(deck, cards, D) {
+  const d = deck.data, same = d.day === D;
+  const newToday = same ? (d.newToday || 0) : 0, revToday = same ? (d.revToday || 0) : 0;
+  const learn = [], rev = [], nw = [];
+  let hadWork = false, seen = 0;
+  for (const c of cards) {
+    const x = c.data;
+    if (x.st === 0) { nw.push(c); if (d.newPerDay > 0 && dayOf(x.cr) < D) hadWork = true; }
+    else {
+      seen++;
+      if (!x.ivl) learn.push(c); else if (x.due <= D) rev.push(c);
+      if (x.due < D) hadWork = true;
+    }
+  }
+  rev.sort((a, b) => a.data.due - b.data.due);
+  nw.sort((a, b) => (a.data.cr - b.data.cr) || ((a.data.o || 0) - (b.data.o || 0)));
+  const lit = d.lastDone === D;
+  const broken = (d.streak || 0) > 0 && !lit && (d.lastDone || 0) < D - 1 && hadWork;
+  const revQ = rev.slice(0, Math.max(0, (d.maxRev ?? 100) - revToday));
+  const newQ = nw.slice(0, Math.max(0, (d.newPerDay ?? 10) - newToday));
+  return {
+    lit, broken, streak: broken ? 0 : (d.streak || 0), best: d.best || 0,
+    learn, rev: revQ, nw: newQ,
+    todo: learn.length + revQ.length + newQ.length,
+    revCount: learn.length + revQ.length, newCount: newQ.length,
+    newStock: nw.length, newSpare: nw.length - newQ.length, total: cards.length, seen
+  };
+}
+
+// Une série manquée retombe à zéro. À appeler avant de modifier les cartes.
+function settleStreaks() {
+  if (!S) return;
+  const D = today(), g = groupCards();
+  for (const deck of liveDecks()) {
+    if (info(deck, g[deck.id] || [], D).broken) { deck.data.streak = 0; touchDeck(deck); }
+  }
+}
+
+function buildQueue(inf) {
+  const reviews = shuffle(inf.learn.concat(inf.rev)), nw = inf.nw, q = [];
+  let i = 0, j = 0;
+  const R = reviews.length, N = nw.length;
+  while (i < R || j < N) {
+    if (j < N && (i >= R || j * R <= i * N)) q.push(nw[j++].id); else q.push(reviews[i++].id);
+  }
+  return q;
+}
+
+function startSession(deckId) {
+  settleStreaks();
+  const deck = S.decks[deckId];
+  const inf = info(deck, cardsOf(deckId), today());
+  if (!inf.todo) return render();
+  sess = { deckId, queue: buildQueue(inf), done: 0, shown: false };
+  go('study');
+}
+
+function answer(rating) {
+  if (!sess || !sess.shown) return;
+  const c = S.cards[sess.queue[0]], deck = S.decks[sess.deckId];
+  if (!c || c.deleted) { sess.queue.shift(); return afterAnswer(); }
+  const D = today(), x = c.data, d = deck.data;
+  if (d.day !== D) { d.day = D; d.newToday = 0; d.revToday = 0; }
+  if (x.st === 0) d.newToday++; else if (x.ivl > 0) d.revToday++;
+  Object.assign(x, schedule(x, rating, D));
+  touchCard(c); touchDeck(deck);
+  sess.queue.shift();
+  if (rating === 0) sess.queue.splice(Math.min(sess.queue.length, 3), 0, c.id); else sess.done++;
+  afterAnswer();
+}
+function afterAnswer() {
+  if (sess.queue.length) { sess.shown = false; return render(); }
+  const deck = S.decks[sess.deckId], d = deck.data, D = today();
+  let first = false;
+  if (d.lastDone !== D) {
+    d.streak = (d.streak || 0) + 1; d.best = Math.max(d.best || 0, d.streak); d.lastDone = D; first = true;
+    touchDeck(deck);
+  }
+  const deckId = sess.deckId; sess = null;
+  saveNow(); scheduleSync(300);
+  go('done', { deckId, first });
+}
+
+/* ================= Sections et cartes ================= */
+function createDeck(name) {
+  const deck = { id: uid(), mtime: 0, deleted: false, data: { name: name.trim().slice(0, 60), cr: Date.now(), newPerDay: 10, maxRev: 100, streak: 0, best: 0, lastDone: 0, day: 0, newToday: 0, revToday: 0 } };
+  S.decks[deck.id] = deck; touchDeck(deck);
+  return deck;
+}
+function deleteDeck(id) {
+  const deck = S.decks[id]; if (!deck) return;
+  deck.deleted = true; touchDeck(deck); purgeCards(id);
+}
+function addCard(deckId, f, b, o = 0, cr = Date.now()) {
+  const c = { id: uid(), deck_id: deckId, mtime: 0, deleted: false, data: { f: f.slice(0, 500), b: b.slice(0, 500), st: 0, ivl: 0, due: 0, ease: 2.5, reps: 0, lapses: 0, cr, o } };
+  S.cards[c.id] = c; touchCard(c);
+  return c;
+}
+const keyOf = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+
+/* ================= Import CSV ================= */
+function cleanCell(s) {
+  return String(s || '')
+    .replace(/\[sound:[^\]]*\]/gi, '')
+    .replace(/<br\s*\/?>(?=.)/gi, ' ').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+}
+function parseCSV(text) {
+  text = String(text || '').replace(/^\uFEFF/, '');
+  let sep = null;
+  // en-têtes des exports Anki (#separator:tab, #html:true…)
+  for (;;) {
+    const m = text.match(/^#([^\r\n]*)(\r\n|\n|\r|$)/);
+    if (!m) break;
+    const s = m[1].match(/^separator:(.+)$/i);
+    if (s) { const n = s[1].trim().toLowerCase(); sep = { tab: '\t', comma: ',', semicolon: ';', pipe: '|', space: ' ', colon: ':' }[n] || n[0]; }
+    text = text.slice(m[0].length);
+    if (!m[0].length) break;
+  }
+  if (!sep) {
+    const lines = text.split(/\r\n|\n|\r/).filter(l => l.trim()).slice(0, 30);
+    let best = 0;
+    for (const cand of ['\t', ';', ',', '|']) {
+      const hits = lines.filter(l => l.replace(/"[^"]*"/g, '').includes(cand)).length;
+      if (hits > best) { best = hits; sep = cand; }
+    }
+    if (!sep) sep = ',';
+  }
+  const rows = []; let row = [], cur = '', i = 0, quoted = false, started = false;
+  const n = text.length;
+  const endField = () => { row.push(cur); cur = ''; started = false; };
+  const endRow = () => { endField(); if (row.some(v => v.trim() !== '')) rows.push(row); row = []; };
+  while (i < n) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i += 2; continue; } quoted = false; i++; continue; }
+      cur += ch; i++; continue;
+    }
+    if (ch === '"' && !started) { quoted = true; started = true; i++; continue; }
+    if (ch === sep) { endField(); i++; continue; }
+    if (ch === '\r') { if (text[i + 1] === '\n') i++; endRow(); i++; continue; }
+    if (ch === '\n') { endRow(); i++; continue; }
+    cur += ch; started = true; i++;
+  }
+  if (cur !== '' || row.length) endRow();
+  return rows.map(r => r.map(cleanCell));
+}
+function readFileText(file) {
+  return file.arrayBuffer().then(buf => {
+    let t = new TextDecoder('utf-8').decode(buf);
+    if (t.includes('\uFFFD')) { try { t = new TextDecoder('windows-1252').decode(buf); } catch (e) {} }
+    return t;
+  });
+}
+function importRows(imp) {
+  const rows = imp.rows.slice(imp.skipFirst ? 1 : 0)
+    .map(r => imp.swap ? [r[1] || '', r[0] || ''] : [r[0] || '', r[1] || ''])
+    .filter(r => r[0] && r[1]);
+  return rows;
+}
+function runImport(imp, name) {
+  const rows = importRows(imp);
+  let deck = imp.target === 'new' ? createDeck(name || 'Nouvelle section') : S.decks[imp.target];
+  const known = new Set(cardsOf(deck.id).map(c => keyOf(c.data.f)));
+  const now = Date.now(); let added = 0, dup = 0;
+  rows.forEach((r, k) => {
+    const key = keyOf(r[0]);
+    if (known.has(key)) { dup++; return; }
+    known.add(key); addCard(deck.id, r[0], r[1], k, now); added++;
+  });
+  return { deck, added, dup };
+}
+
+/* ================= Synchronisation ================= */
+async function rpc(fn, args) {
+  const headers = { 'Content-Type': 'application/json', apikey: SB_KEY };
+  if (SB_KEY.startsWith('eyJ')) headers.Authorization = 'Bearer ' + SB_KEY;   // anciennes clés « anon »
+  const res = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers, body: JSON.stringify(args) });
+  if (!res.ok) { const e = new Error('http ' + res.status); e.status = res.status; throw e; }
+  return res.json();
+}
+function setSync(s) {
+  if (syncState === s) return;
+  syncState = s;
+  const el = document.querySelector('[data-sync]'); if (el) el.textContent = syncLabel();
+}
+function syncLabel() {
+  const pending = S ? Object.keys(S.dirtyD).length + Object.keys(S.dirtyC).length : 0;
+  switch (syncState) {
+    case 'local': return 'Enregistré sur cet appareil seulement.';
+    case 'sync': return 'Synchronisation…';
+    case 'offline': return 'Hors ligne. Tes changements seront envoyés à la prochaine connexion.';
+    case 'error': return 'Synchronisation impossible pour le moment. Nouvel essai automatique.';
+    default: return pending ? 'Changements en attente d’envoi.' : 'Synchronisé sur tous tes appareils.';
+  }
+}
+function scheduleSync(delay = 0) {
+  if (!CLOUD || !S) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(sync, delay);
+}
+let syncing = false, syncAgain = false;
+async function sync() {
+  if (!CLOUD || !S) return;
+  if (syncing) { syncAgain = true; return; }
+  syncing = true; setSync('sync');
+  const me = S;
+  let ok = false;
+  try {
+    if (!me.registered) {
+      const r = await rpc('braise_signup', { p_pseudo: me.pseudo });
+      if (r === 'invalid') throw new Error('invalid');
+      me.registered = true;
+    }
+    // envoi : sections d'abord, puis cartes par paquets
+    const pushChunk = async (kind, ids) => {
+      const src = kind === 'd' ? me.decks : me.cards, dirty = kind === 'd' ? me.dirtyD : me.dirtyC;
+      const items = ids.map(id => src[id]).filter(Boolean).map(x => ({ id: x.id, deck_id: x.deck_id, data: x.deleted ? {} : x.data, mtime: x.mtime, deleted: !!x.deleted }));
+      const r = await rpc('braise_push', kind === 'd' ? { p_pseudo: me.pseudo, p_decks: items, p_cards: [] } : { p_pseudo: me.pseudo, p_decks: [], p_cards: items });
+      if (r && r.error) { const e = new Error(r.error); e.code = r.error; throw e; }
+      for (const it of items) { const cur = src[it.id]; if (!cur || cur.mtime === it.mtime) delete dirty[it.id]; }
+      for (const id of ids) if (!src[id]) delete dirty[id];
+    };
+    const dIds = Object.keys(me.dirtyD);
+    if (dIds.length) await pushChunk('d', dIds);
+    const cIds = Object.keys(me.dirtyC);
+    for (let i = 0; i < cIds.length; i += 400) await pushChunk('c', cIds.slice(i, i + 400));
+    // réception
+    const since = me.since ? new Date(Date.parse(me.since) - 120000).toISOString() : null;
+    const r = await rpc('braise_pull', { p_pseudo: me.pseudo, p_since: since });
+    if (r && r.error) { const e = new Error(r.error); e.code = r.error; throw e; }
+    let touched = false;
+    for (const d of r.decks || []) {
+      const l = me.decks[d.id];
+      if (!l || d.mtime > l.mtime) {
+        me.decks[d.id] = { id: d.id, mtime: d.mtime, deleted: !!d.deleted, data: d.data || {} };
+        delete me.dirtyD[d.id]; touched = true;
+        if (d.deleted) for (const k in me.cards) if (me.cards[k].deck_id === d.id) { delete me.cards[k]; delete me.dirtyC[k]; }
+      }
+    }
+    for (const c of r.cards || []) {
+      const dk = me.decks[c.deck_id]; if (dk && dk.deleted) continue;
+      const l = me.cards[c.id];
+      if (!l || c.mtime > l.mtime) {
+        me.cards[c.id] = { id: c.id, deck_id: c.deck_id, mtime: c.mtime, deleted: !!c.deleted, data: c.data || {} };
+        delete me.dirtyC[c.id]; touched = true;
+      }
+    }
+    me.since = r.server_time;
+    await store.set('u:' + me.pseudo, me);
+    ok = true;
+    if (S === me) { setSync('idle'); if (touched) { settleStreaks(); softRender(); } }
+  } catch (e) {
+    if (e.code === 'unknown_user') {           // compte absent du serveur : on renvoie tout
+      me.registered = false; me.since = null;
+      for (const k in me.decks) me.dirtyD[k] = 1;
+      for (const k in me.cards) me.dirtyC[k] = 1;
+      syncAgain = true;
+    }
+    if (S === me) setSync(navigator.onLine === false ? 'offline' : 'error');
+  } finally {
+    syncing = false;
+    if (S === me) {
+      const el = document.querySelector('[data-sync]'); if (el) el.textContent = syncLabel();
+      if (syncAgain) { syncAgain = false; scheduleSync(ok ? 600 : 4000); }
+      else if (!ok) scheduleSync(30000);
+    } else syncAgain = false;
+  }
+}
+
+/* ================= Connexion ================= */
+async function doLogin(raw, create) {
+  const pseudo = String(raw || '').trim().toLowerCase();
+  if (!PSEUDO_RE.test(pseudo)) return 'Le pseudo doit faire 3 à 24 caractères : lettres sans accent, chiffres, tiret, point ou tiret bas.';
+  const local = await store.get('u:' + pseudo);
+  let registered = false;
+  if (CLOUD) {
+    try {
+      if (create) {
+        const r = await rpc('braise_signup', { p_pseudo: pseudo });
+        if (r === 'exists') return 'Ce pseudo est déjà pris. Choisis-en un autre, ou connecte-toi avec.';
+        if (r !== 'ok') return 'Ce pseudo n’est pas accepté. Essaie-en un autre.';
+      } else if (!(await rpc('braise_login', { p_pseudo: pseudo }))) {
+        return 'Aucun compte avec ce pseudo. Vérifie l’orthographe, ou crée le compte.';
+      }
+      registered = true;
+    } catch (e) {
+      if (!local) return 'Connexion impossible. Vérifie ta connexion internet et réessaie.';
+    }
+  } else {
+    if (create && local) return 'Ce pseudo existe déjà sur cet appareil. Connecte-toi avec.';
+    if (!create && !local) return 'Aucun compte avec ce pseudo sur cet appareil. Tu peux le créer.';
+  }
+  S = local || blank(pseudo);
+  if (registered) S.registered = true;
+  session.set(pseudo);
+  await saveNow();
+  settleStreaks();
+  go('home');
+  scheduleSync(0);
+  return null;
+}
+function logout() {
+  saveNow();
+  clearTimeout(syncTimer);
+  S = null; sess = null; session.set(null);
+  syncState = CLOUD ? 'idle' : 'local';
+  go('login');
+}
+
+/* ================= Écrans ================= */
+function go(name, params) { V = { name, ...(params || {}) }; sheet = null; render(); window.scrollTo(0, 0); }
+function toast(msg) {
+  clearTimeout(toastTimer);
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.appendChild(t);
+  toastTimer = setTimeout(() => t.remove(), 2600);
+}
+function softRender() {
+  if (sheet || !S || !['home', 'deck'].includes(V.name)) return;
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  render();
+}
+function render() {
+  if (!S && V.name !== 'login') V = { name: 'login' };
+  if (S && V.deckId && (!S.decks[V.deckId] || S.decks[V.deckId].deleted) && V.name !== 'import') V = { name: 'home' };
+  const views = { login: vLogin, home: vHome, deck: vDeck, study: vStudy, done: vDone, import: vImport };
+  document.body.dataset.view = V.name;
+  $app.innerHTML = views[V.name]() + (sheet ? vSheet() : '');
+  if (sheet) { const el = $app.querySelector('.sheet [autofocus]'); if (el) el.focus(); }
+}
+
+function vLogin() {
+  return `<main class="login">
+    <div class="mark">${flame(true, 44)}<span>Braise</span></div>
+    <h1>Ton vocabulaire, un peu chaque jour.</h1>
+    <form data-form="login" novalidate>
+      <div class="field">
+        <label for="pseudo">Ton pseudo</label>
+        <input type="text" id="pseudo" name="pseudo" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" value="${esc(V.pseudo || '')}">
+      </div>
+      ${V.err ? `<p class="err" role="alert">${esc(V.err)}</p>` : ''}
+      <button class="btn fill block" type="submit" name="mode" value="login" ${V.busy ? 'disabled' : ''}>Se connecter</button>
+      <button class="btn block" type="submit" name="mode" value="create" ${V.busy ? 'disabled' : ''}>Créer un compte</button>
+    </form>
+    <p class="warn muted small">Il n’y a pas de mot de passe : toute personne qui connaît ton pseudo peut ouvrir ton compte. Choisis-en un difficile à deviner.</p>
+    ${CLOUD ? '' : '<p class="warn muted small">La synchronisation n’est pas encore configurée : les comptes restent sur cet appareil.</p>'}
+  </main>`;
+}
+
+function vHome() {
+  const D = today(), decks = liveDecks(), g = groupCards();
+  const infos = decks.map(d => info(d, g[d.id] || [], D));
+  const lit = infos.filter(i => i.lit).length;
+  let head, sub = '';
+  if (!decks.length) head = 'Crée ta première section.';
+  else if (lit === decks.length) { head = decks.length > 1 ? 'Toutes tes flammes sont allumées.' : 'Ta flamme est allumée.'; sub = 'À demain pour les entretenir.'; }
+  else {
+    head = lit ? `${plural(lit, 'flamme allumée', 'flammes allumées')} sur ${decks.length} aujourd’hui.` : (decks.length > 1 ? 'Aucune flamme allumée aujourd’hui.' : 'Ta flamme attend sa session.');
+    sub = 'Termine la session d’une section pour allumer sa flamme.';
+  }
+  const rows = decks.map((d, k) => {
+    const i = infos[k];
+    let line;
+    if (!i.total) line = 'Aucun mot pour l’instant';
+    else if (i.todo) line = [i.revCount ? `${i.revCount} à réviser` : '', i.newCount ? plural(i.newCount, 'nouveau', 'nouveaux') : ''].filter(Boolean).join(', ');
+    else line = i.lit ? 'Session terminée' : 'Rien à réviser aujourd’hui';
+    return `<button class="deck${i.lit ? ' lit' : ''}" data-a="open-deck" data-id="${d.id}" aria-label="${esc(d.data.name)}, série de ${plural(i.streak, 'jour', 'jours')}, ${esc(line)}">
+      <span class="streak">${flame(i.lit, 24)}<b>${i.streak}</b></span>
+      <span><span class="name">${esc(d.data.name)}</span><br><span class="muted small">${esc(line)}</span></span>
+      ${ICON.chev}
+    </button>`;
+  }).join('');
+  return `<header class="top">
+      <span class="brand">${flame(true, 18)}Braise</span>
+      <button class="who" data-a="account">${esc(S.pseudo)}</button>
+    </header>
+    <main>
+      <div class="hero"><h1>${head}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}</div>
+      ${decks.length ? `<div class="decks">${rows}</div>` : `<div class="empty"><h2>Une section, c’est une liste de mots et sa flamme.</h2><p class="muted">Par exemple « Espagnol » ou « Anglais, verbes irréguliers ». Ajoute les mots à la main, ou importe un fichier CSV.</p></div>`}
+      <div class="home-actions">
+        <button class="btn fill" data-a="new-deck">Nouvelle section</button>
+        <button class="btn" data-a="import" data-target="new">Importer une liste</button>
+      </div>
+    </main>
+    <p class="foot muted small" data-sync>${esc(syncLabel())}</p>`;
+}
+
+function cardStatus(x, D) {
+  if (x.st === 0) return 'nouveau';
+  if (!x.ivl) return 'à revoir';
+  if (x.due <= D) return 'aujourd’hui';
+  return 'dans ' + fmtIvl(x.due - D);
+}
+function cardList(deckId) {
+  const D = today(), q = keyOf(V.q || '');
+  let cards = cardsOf(deckId).sort((a, b) => (b.data.cr - a.data.cr) || ((a.data.o || 0) - (b.data.o || 0)));
+  if (q) cards = cards.filter(c => keyOf(c.data.f).includes(q) || keyOf(c.data.b).includes(q));
+  const limit = V.limit || 60;
+  if (!cards.length) return `<p class="muted" style="margin-top:12px">${q ? 'Aucun mot ne correspond.' : 'Cette section est vide. Ajoute un mot ou importe un fichier.'}</p>`;
+  return `<ul class="cards">${cards.slice(0, limit).map(c => `<li><button class="card-row" data-a="edit-card" data-id="${c.id}">
+      <span class="f">${esc(c.data.f)}</span><span class="s">${cardStatus(c.data, D)}</span><span class="b">${esc(c.data.b)}</span>
+    </button></li>`).join('')}</ul>
+    ${cards.length > limit ? `<button class="btn quiet block" style="margin-top:12px" data-a="more-cards">Afficher plus (${cards.length - limit} restants)</button>` : ''}`;
+}
+function vDeck() {
+  const deck = S.decks[V.deckId], d = deck.data, D = today();
+  const i = info(deck, cardsOf(deck.id), D);
+  let box;
+  if (i.todo) {
+    const parts = [i.revCount ? `${i.revCount} à réviser` : '', i.newCount ? plural(i.newCount, 'nouveau mot', 'nouveaux mots') : ''].filter(Boolean).join(' et ');
+    box = `<p>${i.lit ? 'Flamme allumée. Il reste' : 'Aujourd’hui :'} ${parts}.</p>
+      <button class="btn fill block" data-a="start">${i.lit ? 'Continuer' : 'Commencer la session'}</button>`;
+  } else if (i.lit) {
+    box = `<p>Session terminée, la flamme est allumée. Reviens demain.</p>
+      ${i.newSpare > 0 ? `<button class="btn block" data-a="more-new">Apprendre ${Math.min(10, i.newSpare)} ${Math.min(10, i.newSpare) > 1 ? 'mots' : 'mot'} de plus</button>` : ''}`;
+  } else if (!i.total) {
+    box = `<p>Ajoute des mots pour commencer. La première session allumera la flamme.</p>
+      <button class="btn fill block" data-a="add-card">Ajouter un mot</button>`;
+  } else {
+    box = `<p>Rien à réviser aujourd’hui. ${i.streak ? 'Ta série est conservée.' : ''}</p>
+      ${i.newSpare > 0 ? `<button class="btn block" data-a="more-new">Apprendre ${Math.min(10, i.newSpare)} ${Math.min(10, i.newSpare) > 1 ? 'mots' : 'mot'} de plus</button>` : ''}`;
+  }
+  return `<button class="back" data-a="home">${ICON.back}Sections</button>
+    <main>
+      <div class="deck-head">
+        <span class="big${i.lit ? ' lit' : ''}">${flame(i.lit, 46)}<b>${i.streak}</b></span>
+        <div><h1>${esc(d.name)}</h1>
+          <p class="muted small">Série de ${plural(i.streak, 'jour', 'jours')}${i.best > i.streak ? `, record ${i.best}` : ''}</p></div>
+      </div>
+      <div class="today${i.lit ? ' lit' : ''}">${box}</div>
+      <div class="tools">
+        <button class="btn quiet" data-a="add-card">Ajouter</button>
+        <button class="btn quiet" data-a="import" data-target="${deck.id}">Importer</button>
+        <button class="btn quiet" data-a="deck-settings">Réglages</button>
+      </div>
+      <div class="list-head"><h2>${plural(i.total, 'mot', 'mots')}</h2><span class="muted small">${i.seen} déjà ${i.seen > 1 ? 'vus' : 'vu'}</span></div>
+      ${i.total > 8 ? `<input type="text" id="q" placeholder="Chercher un mot" aria-label="Chercher un mot" value="${esc(V.q || '')}" autocapitalize="none" autocorrect="off">` : ''}
+      <div id="list">${cardList(deck.id)}</div>
+    </main>`;
+}
+
+function vStudy() {
+  const c = S.cards[sess.queue[0]], x = c.data, D = today();
+  const total = sess.done + sess.queue.length, pct = total ? Math.round(sess.done / total * 100) : 0;
+  const tag = x.st === 0 ? 'Nouveau mot' : !x.ivl ? 'À revoir' : 'Révision';
+  const body = sess.shown
+    ? `<div class="face"><span class="tag">${tag}</span><span class="w">${esc(x.f)}</span><hr><span class="a">${esc(x.b)}</span></div>
+       <div class="rate">
+         <button class="btn" data-a="rate" data-r="0">À revoir<small>dans la session</small></button>
+         <button class="btn fill" data-a="rate" data-r="1">Correct<small>${fmtIvl(nextIvl(x, 1, D))}</small></button>
+         <button class="btn easy" data-a="rate" data-r="2">Facile<small>${fmtIvl(nextIvl(x, 2, D))}</small></button>
+       </div>`
+    : `<button class="face" data-a="show"><span class="tag">${tag}</span><span class="w">${esc(x.f)}</span><span class="hint">Touche la carte pour voir la réponse</span></button>
+       <button class="btn fill block reveal" data-a="show">Voir la réponse</button>`;
+  return `<div class="study-top">
+      <button class="icon-btn" data-a="quit" aria-label="Quitter la session">${ICON.close}</button>
+      <div class="wick" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${sess.done}" aria-label="Avancement de la session"><i style="width:${pct}%"></i><span class="tip" style="left:${Math.max(pct, 1)}%">${flame(true, 14)}</span></div>
+      <span class="count">${sess.queue.length}</span>
+    </div>${body}`;
+}
+
+function vDone() {
+  const deck = S.decks[V.deckId], d = deck.data;
+  const i = info(deck, cardsOf(deck.id), today());
+  const extra = Math.min(10, i.newSpare);
+  return `<main class="done">
+    ${flame(true, 96)}
+    <div class="n">${d.streak}</div>
+    <h1>${V.first ? (d.streak > 1 ? `${d.streak} jours de suite` : 'Flamme allumée') : 'Session terminée'}</h1>
+    <p class="muted">${esc(d.name)}${V.first && d.streak === 1 ? '. Reviens demain pour lancer la série.' : '. À demain.'}</p>
+    <div class="acts">
+      <button class="btn fill block" data-a="home">Retour aux sections</button>
+      ${extra > 0 ? `<button class="btn block" data-a="more-new">Apprendre ${extra} ${extra > 1 ? 'mots' : 'mot'} de plus</button>` : ''}
+    </div>
+  </main>`;
+}
+
+function vImport() {
+  const imp = V.imp, rows = importRows(imp), decks = liveDecks();
+  const cols = Math.max(0, ...imp.rows.slice(0, 50).map(r => r.length));
+  if (cols < 2) {
+    return `<button class="back" data-a="import-cancel">${ICON.back}Annuler</button>
+      <main><h1>Ce fichier n’a qu’une colonne.</h1>
+      <p class="muted" style="margin-top:10px">Il faut deux colonnes par ligne : le mot, puis sa traduction, séparés par une virgule, un point-virgule ou une tabulation.</p></main>`;
+  }
+  return `<button class="back" data-a="import-cancel">${ICON.back}Annuler</button>
+    <main>
+      <h1>${plural(rows.length, 'mot trouvé', 'mots trouvés')}</h1>
+      <table class="preview"><thead><tr><th>Mot (recto)</th><th>Réponse (verso)</th></tr></thead>
+        <tbody>${rows.slice(0, 4).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('') || '<tr><td colspan="2">Aucune ligne utilisable.</td></tr>'}</tbody></table>
+      <form data-form="import">
+        <label class="check"><input type="checkbox" data-a="imp-skip" ${imp.skipFirst ? 'checked' : ''}>La première ligne contient des titres</label>
+        <label class="check"><input type="checkbox" data-a="imp-swap" ${imp.swap ? 'checked' : ''}>Inverser les deux colonnes</label>
+        <div class="field" style="margin-top:8px">
+          <label for="imp-target">Ajouter à</label>
+          <select id="imp-target" data-a="imp-target">
+            <option value="new" ${imp.target === 'new' ? 'selected' : ''}>Une nouvelle section</option>
+            ${decks.map(d => `<option value="${d.id}" ${imp.target === d.id ? 'selected' : ''}>${esc(d.data.name)}</option>`).join('')}
+          </select>
+        </div>
+        ${imp.target === 'new' ? `<div class="field"><label for="imp-name">Nom de la section</label><input type="text" id="imp-name" name="name" maxlength="60" value="${esc(imp.name || '')}"></div>` : ''}
+        <button class="btn fill block" type="submit" ${rows.length ? '' : 'disabled'}>Importer ${plural(rows.length, 'mot', 'mots')}</button>
+      </form>
+    </main>`;
+}
+
+function vSheet() {
+  const head = t => `<div class="sheet-head"><h2 id="sheet-title">${t}</h2><button class="icon-btn" data-a="close-sheet" aria-label="Fermer">${ICON.close}</button></div>`;
+  let body = '';
+  if (sheet.type === 'new-deck') {
+    body = `${head('Nouvelle section')}<form data-form="new-deck">
+      <div class="field"><label for="dn">Nom</label><input type="text" id="dn" name="name" maxlength="60" placeholder="Espagnol" autofocus></div>
+      <button class="btn fill block" type="submit">Créer la section</button></form>`;
+  } else if (sheet.type === 'add-card') {
+    body = `${head('Ajouter un mot')}<form data-form="add-card">
+      <div class="field"><label for="cf">Mot</label><input type="text" id="cf" name="f" maxlength="500" autocapitalize="none" autofocus></div>
+      <div class="field"><label for="cb">Réponse</label><input type="text" id="cb" name="b" maxlength="500" autocapitalize="none"></div>
+      ${sheet.err ? `<p class="err" role="alert">${esc(sheet.err)}</p>` : ''}
+      <button class="btn fill block" type="submit">Ajouter</button></form>`;
+  } else if (sheet.type === 'edit-card') {
+    const c = S.cards[sheet.id];
+    body = `${head('Modifier le mot')}<form data-form="edit-card">
+      <div class="field"><label for="cf">Mot</label><input type="text" id="cf" name="f" maxlength="500" autocapitalize="none" value="${esc(c.data.f)}"></div>
+      <div class="field"><label for="cb">Réponse</label><input type="text" id="cb" name="b" maxlength="500" autocapitalize="none" value="${esc(c.data.b)}"></div>
+      <button class="btn fill block" type="submit">Enregistrer</button>
+      <button class="btn danger block" type="button" data-a="delete-card">${sheet.confirm ? 'Confirmer la suppression' : 'Supprimer ce mot'}</button></form>`;
+  } else if (sheet.type === 'deck-settings') {
+    const d = S.decks[V.deckId].data;
+    body = `${head('Réglages de la section')}<form data-form="deck-settings">
+      <div class="field"><label for="dn">Nom</label><input type="text" id="dn" name="name" maxlength="60" value="${esc(d.name)}"></div>
+      <div class="row">
+        <div class="field"><label for="np">Nouveaux mots par jour</label><input type="number" id="np" name="newPerDay" min="0" max="200" inputmode="numeric" value="${d.newPerDay ?? 10}"></div>
+        <div class="field"><label for="mr">Révisions max par jour</label><input type="number" id="mr" name="maxRev" min="1" max="1000" inputmode="numeric" value="${d.maxRev ?? 100}"></div>
+      </div>
+      <button class="btn fill block" type="submit">Enregistrer</button>
+      <div class="sep"></div>
+      <button class="btn danger block" type="button" data-a="delete-deck">${sheet.confirm ? 'Confirmer : supprimer la section et ses mots' : 'Supprimer la section'}</button></form>`;
+  } else if (sheet.type === 'import') {
+    body = `${head('Importer une liste')}
+      <p class="muted" style="margin-bottom:16px">Un mot par ligne, avec sa réponse dans la deuxième colonne. Depuis Anki : Fichier, Exporter, « Notes en texte brut ».</p>
+      <button class="btn fill block" data-a="pick-file">Choisir un fichier CSV ou TXT</button>
+      <div class="sep"></div>
+      <form data-form="paste">
+        <div class="field"><label for="pt">Ou colle ta liste ici</label><textarea id="pt" name="text" placeholder="le chat;the cat&#10;le chien;the dog" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea></div>
+        ${sheet.err ? `<p class="err" role="alert">${esc(sheet.err)}</p>` : ''}
+        <button class="btn block" type="submit">Voir l’aperçu</button>
+      </form>`;
+  } else if (sheet.type === 'account') {
+    body = `${head(esc(S.pseudo))}
+      <p class="muted" data-sync style="margin-bottom:18px">${esc(syncLabel())}</p>
+      ${CLOUD ? '<button class="btn block" data-a="sync-now">Synchroniser maintenant</button>' : ''}
+      <button class="btn block" data-a="logout">Se déconnecter</button>
+      <p class="muted small" style="margin-top:16px">Pour retrouver ton compte sur un autre appareil, connecte-toi avec le même pseudo.</p>`;
+  }
+  return `<div class="veil" data-a="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">${body}</div></div>`;
+}
+
+/* ================= Actions ================= */
+function openImportPreview(text, name) {
+  const rows = parseCSV(text);
+  if (!rows.length) return false;
+  const target = sheet && sheet.target ? sheet.target : (V.imp ? V.imp.target : 'new');
+  const from = V.name === 'import' ? V.from : { name: V.name, deckId: V.deckId };
+  go('import', { from, imp: { rows, skipFirst: false, swap: false, target: S.decks[target] && !S.decks[target].deleted ? target : 'new', name: name || '' } });
+  return true;
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a;
+  if (a === 'veil') { if (e.target === el) { sheet = null; render(); } return; }
+  if (/^imp-/.test(a)) return;                    // gérés par « change »
+  switch (a) {
+    case 'home': sess = null; settleStreaks(); go('home'); break;
+    case 'open-deck': go('deck', { deckId: el.dataset.id }); break;
+    case 'account': sheet = { type: 'account' }; render(); break;
+    case 'new-deck': sheet = { type: 'new-deck' }; render(); break;
+    case 'add-card': sheet = { type: 'add-card' }; render(); break;
+    case 'edit-card': sheet = { type: 'edit-card', id: el.dataset.id }; render(); break;
+    case 'deck-settings': sheet = { type: 'deck-settings' }; render(); break;
+    case 'import': sheet = { type: 'import', target: el.dataset.target }; render(); break;
+    case 'close-sheet': sheet = null; render(); break;
+    case 'pick-file': $file.value = ''; $file.click(); break;
+    case 'import-cancel': { const f = V.from || { name: 'home' }; go(f.name, { deckId: f.deckId }); break; }
+    case 'more-cards': V.limit = (V.limit || 60) + 200; document.getElementById('list').innerHTML = cardList(V.deckId); break;
+    case 'start': startSession(V.deckId); break;
+    case 'more-new': {
+      const deck = S.decks[V.deckId], d = deck.data, D = today();
+      if (d.day !== D) { d.day = D; d.newToday = 0; d.revToday = 0; }
+      d.newToday -= 10; touchDeck(deck); startSession(deck.id); break;
+    }
+    case 'show': if (sess) { sess.shown = true; render(); } break;
+    case 'rate': answer(+el.dataset.r); break;
+    case 'quit': { const id = sess ? sess.deckId : V.deckId; sess = null; go('deck', { deckId: id }); break; }
+    case 'delete-card':
+      if (!sheet.confirm) { sheet.confirm = true; render(); break; }
+      { const c = S.cards[sheet.id]; if (c) { c.deleted = true; c.data = {}; touchCard(c); } sheet = null; render(); toast('Mot supprimé'); }
+      break;
+    case 'delete-deck':
+      if (!sheet.confirm) { sheet.confirm = true; render(); break; }
+      deleteDeck(V.deckId); go('home'); toast('Section supprimée'); break;
+    case 'sync-now': sync(); break;
+    case 'logout': logout(); break;
+  }
+});
+
+document.addEventListener('change', e => {
+  const a = e.target.dataset && e.target.dataset.a;
+  if (!a || V.name !== 'import') return;
+  const nameEl = document.getElementById('imp-name'); if (nameEl) V.imp.name = nameEl.value;
+  if (a === 'imp-skip') V.imp.skipFirst = e.target.checked;
+  if (a === 'imp-swap') V.imp.swap = e.target.checked;
+  if (a === 'imp-target') V.imp.target = e.target.value;
+  render();
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { V.q = e.target.value; V.limit = 60; document.getElementById('list').innerHTML = cardList(V.deckId); }
+});
+
+$file.addEventListener('change', async () => {
+  const f = $file.files && $file.files[0]; if (!f) return;
+  try {
+    const text = await readFileText(f);
+    const name = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+    if (!openImportPreview(text, name)) { sheet = { type: 'import', target: sheet && sheet.target, err: 'Ce fichier est vide ou illisible.' }; render(); }
+  } catch (e) { toast('Impossible de lire ce fichier'); }
+});
+
+document.addEventListener('submit', async e => {
+  const form = e.target.closest('[data-form]'); if (!form) return;
+  e.preventDefault();
+  const fd = new FormData(form), kind = form.dataset.form;
+  if (kind === 'login') {
+    if (V.busy) return;
+    const create = e.submitter && e.submitter.value === 'create';
+    const pseudo = fd.get('pseudo');
+    V = { name: 'login', pseudo, busy: true }; render();
+    const err = await doLogin(pseudo, create);
+    if (err) { V = { name: 'login', pseudo, err }; render(); const i = document.getElementById('pseudo'); if (i) i.focus(); }
+  } else if (kind === 'new-deck') {
+    const name = String(fd.get('name') || '').trim(); if (!name) return;
+    const deck = createDeck(name); go('deck', { deckId: deck.id });
+  } else if (kind === 'add-card') {
+    const f = cleanCell(fd.get('f')), b = cleanCell(fd.get('b'));
+    if (!f || !b) { sheet.err = 'Remplis le mot et sa réponse.'; return render(); }
+    if (cardsOf(V.deckId).some(c => keyOf(c.data.f) === keyOf(f))) { sheet.err = 'Ce mot est déjà dans la section.'; return render(); }
+    addCard(V.deckId, f, b);
+    sheet = { type: 'add-card' }; render(); toast('Mot ajouté');
+  } else if (kind === 'edit-card') {
+    const c = S.cards[sheet.id], f = cleanCell(fd.get('f')), b = cleanCell(fd.get('b'));
+    if (c && f && b) { c.data.f = f.slice(0, 500); c.data.b = b.slice(0, 500); touchCard(c); }
+    sheet = null; render();
+  } else if (kind === 'deck-settings') {
+    const deck = S.decks[V.deckId], d = deck.data;
+    const name = String(fd.get('name') || '').trim();
+    if (name) d.name = name.slice(0, 60);
+    const np = parseInt(fd.get('newPerDay'), 10), mr = parseInt(fd.get('maxRev'), 10);
+    if (np >= 0) d.newPerDay = Math.min(np, 200);
+    if (mr >= 1) d.maxRev = Math.min(mr, 1000);
+    touchDeck(deck); sheet = null; render();
+  } else if (kind === 'paste') {
+    const text = String(fd.get('text') || '');
+    if (!openImportPreview(text, '')) { sheet.err = 'Colle au moins une ligne, par exemple : le chat;the cat'; render(); }
+  } else if (kind === 'import') {
+    const imp = V.imp, name = String(fd.get('name') || imp.name || '').trim();
+    if (imp.target === 'new' && !name) { const i = document.getElementById('imp-name'); if (i) i.focus(); return toast('Donne un nom à la section'); }
+    const r = runImport(imp, name);
+    await saveNow();
+    go('deck', { deckId: r.deck.id });
+    toast(`${plural(r.added, 'mot ajouté', 'mots ajoutés')}${r.dup ? `, ${plural(r.dup, 'doublon ignoré', 'doublons ignorés')}` : ''}`);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sheet) { sheet = null; render(); return; }
+  if (V.name !== 'study' || !sess || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!sess.shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); sess.shown = true; render(); }
+  else if (sess.shown && ['1', '2', '3'].includes(e.key)) answer(+e.key - 1);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!S) return;
+  if (document.visibilityState === 'hidden') saveNow();
+  else { settleStreaks(); softRender(); scheduleSync(0); }
+});
+window.addEventListener('online', () => scheduleSync(0));
+window.addEventListener('offline', () => { if (CLOUD && S) setSync('offline'); });
+window.addEventListener('pagehide', () => { if (S) saveNow(); });
+
+/* ================= Démarrage ================= */
+(async () => {
+  const pseudo = session.get();
+  if (pseudo && PSEUDO_RE.test(pseudo)) {
+    S = (await store.get('u:' + pseudo)) || blank(pseudo);
+    settleStreaks();
+    V = { name: 'home' };
+    scheduleSync(0);
+  }
+  render();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
+
+window.__braise = { parseCSV, schedule, nextIvl, info, today, get S() { return S; }, sync };   // pour les tests
+})();
+</script>
+</body>
+</html>
